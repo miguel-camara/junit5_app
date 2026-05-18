@@ -82,7 +82,7 @@ public class AccountTest {
       assertNotNull(real, () -> "La cuenta no puede ser nula");
       assertEquals(esperado, real, () -> "El nombre de la cuenta no es el que se esperaba: se esperaba " + esperado
           + " sin embargo fue " + real);
-      assertTrue(real.equals("Andres"), () -> "nombre cuenta esperada debe ser igual a la real");
+      assertTrue(real.equals("Miguel"), () -> "nombre cuenta esperada debe ser igual a la real");
     }
 
     @Test
@@ -332,7 +332,7 @@ public class AccountTest {
     @ParameterizedTest(name = "numero {index} ejecutando con valor {0} - {argumentsWithNames}")
     @CsvSource({ "1,100", "2,200", "3,300", "4,500", "5,700", "6,1000.12345" })
     void testDebitoCuentaCsvSource(String index, String monto) {
-      System.out.println(index + " -> " + monto);
+      testReporter.publishEntry(index + " -> " + monto);
       account.debit(new BigDecimal(monto));
       assertNotNull(account.getBalance());
       assertTrue(account.getBalance().compareTo(BigDecimal.ZERO) > 0);
@@ -383,10 +383,8 @@ public class AccountTest {
   void testDebitoCuentaMethodSource(String monto) {
     account.debit(new BigDecimal(monto));
     assertNotNull(account.getBalance());
-    assertTrue(account.getBalance().compareTo(BigDecimal.ZERO) > 0, () -> {
-      testReporter.publishEntry("El saldo de la cuenta tiene que ser mayor que 0");
-      return "El saldo de la cuenta tiene que ser mayor que 0";
-    });
+    assertTrue(account.getBalance().compareTo(BigDecimal.ZERO) > 0,
+        () -> "El saldo de la cuenta tiene que ser mayor que 0");
   }
 
   static List<String> montoList() {
